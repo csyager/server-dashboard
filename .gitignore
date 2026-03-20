@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/dist/
+frontend/.vite/
+
+# Secrets
+backend/.env
+*.env
+
+# Logs
+*.log
+
+# OS
+.DS_Store

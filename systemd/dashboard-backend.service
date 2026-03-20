@@ -1,0 +1,36 @@
+# /etc/systemd/system/dashboard-backend.service
+#
+# To install (do NOT enable until ready):
+#   sudo cp systemd/dashboard-backend.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#
+# When ready to start:
+#   sudo systemctl enable --now dashboard-backend
+
+[Unit]
+Description=Server Dashboard Backend
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=dashboard
+Group=docker
+
+WorkingDirectory=/opt/server-dashboard/backend
+
+# Load secrets from an env file that is NOT in source control
+EnvironmentFile=/etc/server-dashboard/env
+
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/server-dashboard/backend
+
+[Install]
+WantedBy=multi-user.target
