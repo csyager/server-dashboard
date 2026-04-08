@@ -2,20 +2,22 @@ import { Card, CardHeader, CardTitle } from './Card';
 import { StatBadge } from './StatBadge';
 
 export function SecurityEvents({ events }) {
-  if (!events) return null;
-
-  const count = events.length;
+  const count = events?.length ?? 0;
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Failed Auth (24h)</CardTitle>
-        <StatBadge variant={count > 0 ? 'danger' : 'ok'}>
-          {count} {count === 1 ? 'attempt' : 'attempts'}
-        </StatBadge>
+        {events && (
+          <StatBadge variant={count > 0 ? 'danger' : 'ok'}>
+            {count} {count === 1 ? 'attempt' : 'attempts'}
+          </StatBadge>
+        )}
       </CardHeader>
 
-      {count === 0 ? (
+      {!events ? (
+        <p className="text-sm text-slate-500 py-1">Loading…</p>
+      ) : count === 0 ? (
         <p className="text-sm text-emerald-400 py-1">No failed auth attempts in the last 24 hours.</p>
       ) : (
         <div className="max-h-64 xl:max-h-none xl:flex-1 xl:min-h-0 overflow-y-auto space-y-0 pr-1">
